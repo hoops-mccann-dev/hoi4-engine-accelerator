@@ -1,0 +1,15 @@
+[submodule "upstream/HOI4-Perf-Accelerator"]
+	path = upstream/HOI4-Perf-Accelerator
+	url = https://github.com/nsYW/HOI4-Perf-Accelerator.git
+[submodule "upstream/algo_core"]
+	path = upstream/algo_core
+	url = https://github.com/nsYW/algo_core.git
+[submodule "upstream/sig_engine"]
+	path = upstream/sig_engine
+	url = https://github.com/nsYW/sig_engine.git
+[submodule "upstream/engine_core"]
+	path = upstream/engine_core
+	url = https://github.com/nsYW/engine_core.git
+[submodule "upstream/clausewitz_kit"]
+	path = upstream/clausewitz_kit
+	url = https://github.com/nsYW/clausewitz_kit.git

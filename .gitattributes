@@ -1,0 +1,3 @@
+* text=auto eol=lf
+profiles/*.ini -text
+LICENSE text eol=lf
