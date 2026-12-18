@@ -68,6 +68,7 @@ The macOS shim is a fork of the Windows project, so its code may be adopted as w
 - [What the upstream plugin changes in the game](docs/CHANGES.md)
 - [Profiles](docs/PROFILES.md): the safe profile for agents and the fast profile for throwaway runs
 - [Correctness criteria](docs/CORRECTNESS-CRITERIA.md)
+- [Release format](docs/RELEASE-FORMAT.md): what Setup installs and where Live Tools finds it
 
 ## Licence
 
