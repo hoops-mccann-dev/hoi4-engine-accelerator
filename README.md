@@ -22,10 +22,10 @@ Status: established on 2026-12-18. There is no code of our own yet. The reposito
 
 This project builds on two upstream projects:
 
-- [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator) by nsYW, the Windows plugin, and its four SDKs by the same author.
+- [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator), the Windows plugin, and its four SDKs: [algo_core](https://github.com/nsYW/algo_core), [sig_engine](https://github.com/nsYW/sig_engine), [engine_core](https://github.com/nsYW/engine_core) and [clausewitz_kit](https://github.com/nsYW/clausewitz_kit).
 - The macOS shim, a fork of HOI4-Perf-Accelerator.
 
-The author of HOI4-Perf-Accelerator and its SDKs has given permission for this project to use, copy and adapt that work. The Windows sources are referenced as Git submodules at pinned commits under `upstream/`:
+The Windows sources are referenced as Git submodules at pinned commits under `upstream/`:
 
 | Submodule | Commit |
 |---|---|
@@ -34,8 +34,6 @@ The author of HOI4-Perf-Accelerator and its SDKs has given permission for this p
 | `upstream/sig_engine` | `01cf3bf` |
 | `upstream/engine_core` | `83490fd` |
 | `upstream/clausewitz_kit` | `23a48fd` |
-
-The upstream SDK repositories carry GPL-3.0 text in their own LICENSE files. They are used here under their author's permission (see [NOTICE](NOTICE)).
 
 Fetch the sources with `git submodule update --init`. The SDKs are submodules of the upstream repository as well, so `upstream/HOI4-Perf-Accelerator` needs no recursive update.
 

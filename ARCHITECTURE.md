@@ -52,4 +52,4 @@ The project is built in Rust. Our own code is Rust. HOI4 Live Tools' native modu
 
 ## Licence boundary
 
-The project is MIT. Code from HOI4-Perf-Accelerator and its SDKs is copied and adapted under their author's permission, and the macOS shim is a fork of that project ([NOTICE](NOTICE)). HOI4 Live Tools, the kit and Setup install and start the accelerator as a separate program and do not link it, so it stays optional.
+The project is MIT. Code from HOI4-Perf-Accelerator, its SDKs and the macOS shim, a fork of that project, is copied and adapted where that is the shortest way ([NOTICE](NOTICE)). HOI4 Live Tools, the kit and Setup install and start the accelerator as a separate program and do not link it, so it stays optional.
