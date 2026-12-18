@@ -14,6 +14,25 @@
 5. **Profiler.** The Windows plugin's own stopwatch and the per-read timings of the Live Tools in-game module on macOS measure where a game day spends its time. New modules are chosen by measured share of a game day, not by guess.
 6. **Reverse-engineering notes.** Decompiled functions, signatures and struct layouts found by our own work on the HOI4 executable and the Clausewitz engine, kept per game build beside the upstream projects' findings and the Live Tools offset maps.
 
+## Language
+
+The project is built in Rust. Our own code is Rust. HOI4 Live Tools' native module is Rust already, so engine knowledge and its types are shared with it as a crate. The upstream C++ is adopted, not retyped for its own sake. For the first Windows release it is used as it is, behind a C interface. A module is ported to Rust when we change or extend it.
+
+| Part | Language |
+|---|---|
+| Loader (the proxy that starts the accelerator inside the game) | Rust, our own. The upstream `version.dll` proxy is used as it is until ours replaces it |
+| Module registry with classes, switches and modes | Rust, our own |
+| Build table, signature and fingerprint tables per game build | Rust, our own, in the crate shared with Live Tools |
+| Profiler | Rust, our own. It reads the upstream stopwatch through the C interface until the timed modules are ported |
+| New optimizations from our reverse engineering | Rust, our own |
+| Signature engine, hook pool and memory slabs (`sig_engine`, `engine_core`) | Adopted C++ behind the C interface. Ported when the Rust tables replace its pattern lists |
+| Start-up loading, file and shader caches, save spool, compression bridge, allocator (`[loading]`, `[saving]`, `[compression]`, `[memory]`) | Adopted C++ behind the C interface |
+| Thread pool and ParallelFor (`[threadpool]`) | Adopted C++ behind the C interface |
+| Frame governor, render sort and culling | Adopted C++ behind the C interface |
+| Exact-math rewrites, heap and pathfinding rewrites, caches of game state, reimplemented game functions, script JIT, peace and collapse batching (`[sim_accel]` and related) | Adopted C++ behind the C interface. Each is ported to Rust when its signatures are updated for a new game build or it is changed or extended |
+| macOS modules | Rust, built in the Live Tools in-game module. Shim code is adopted where it fits |
+| Linux | Under Proton, the Windows build as it is. A native library later is Rust |
+
 ## How the tools use it
 
 - **Optional everywhere.** Every tool works fully without the accelerator. No HOI4 Live Tools function depends on it. A missing, unverified or failing accelerator means the plain game, never a lost feature.
