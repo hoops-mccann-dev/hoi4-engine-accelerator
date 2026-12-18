@@ -6,27 +6,35 @@ Status: established on 2026-12-18. There is no code of our own yet. The reposito
 
 ## Direction
 
-- **Adopt before writing.** Use existing implementations, engine findings and SDKs wherever their licence allows. Update outdated signatures. Write our own code only where nothing usable exists. A project without a licence gives ideas only.
+- **Adopt before writing.** Copy and adapt code from both upstream projects wherever that is the shortest way, and use other existing implementations, engine findings and SDKs wherever their licence allows. Update outdated signatures. Write our own code only where nothing usable exists.
+- **Our own reverse engineering.** Extensive reverse engineering of the HOI4 executable and the Clausewitz engine, going beyond what the existing accelerator projects found, to identify further optimizations. It builds on what exists: reverse-engineering tools, decompiled functions, the signatures and SDKs of both upstream projects, and the engine knowledge HOI4 Live Tools holds on Windows and macOS (its offset maps, its fingerprint method and its in-game module).
+- **Profile first, then targets.** Where a game day spends its time is measured before anything is optimized: the Windows plugin's own stopwatch and the per-read timings of the Live Tools in-game module on macOS. The first reverse-engineering targets are the hot spots the upstream projects do not cover on game 1.20.3, ranked by their measured share of a game day.
 - **Targets.** Simulation, engine calculations, loading, AI, supply and the other costly operations of the game.
+- **Two modes.** Singleplayer mode gives maximum acceleration. Multiplayer-compatible mode uses only the optimizations shown to keep synchronization and simulation results. If multiplayer acceleration proves impractical, the project says so with the evidence and drops it. Singleplayer speed is never reduced, and no complexity is added only for multiplayer.
 - **Modules with switches.** Each optimization is a module with its own switch, so a result that changes can be traced to one module and that module turned off.
 - **Per game build, with a fallback.** Compatibility is decided per game build. A build that is not verified runs the plain game, and the reason is recorded.
 - **Correctness first.** Simulation correctness, stability, fair play and multiplayer compatibility are kept. Fair campaigns and compared or published results stay unaccelerated until equal saves are shown for that build ([criteria](docs/CORRECTNESS-CRITERIA.md)).
 - **Shared engine knowledge.** Function fingerprints (with jump targets masked) and struct offsets are shared with HOI4 Live Tools, so both find the same engine functions on a new game build.
-- **Installed and used by the tools.** Setup detects the system and offers the fitting installation. Agents use acceleration automatically where it is verified and helps.
+- **Installed and used by the tools, never required.** The goal is a comprehensive engine accelerator for Windows, macOS and Linux, closely integrated with HOI4 Live Tools, HOI4 Agent Tools, the HOI4 Agentic kit and HOI4 Agentic Setup. Setup detects the system and offers the fitting installation. Agents use acceleration automatically where it is verified and helps. It stays optional everywhere: Live Tools keeps working fully without it, and no Live Tools function depends on it.
 
 ## Upstream
 
-The Windows work builds on [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator) by nsYW and its four SDKs. They are referenced as Git submodules at pinned commits under `upstream/`, not copied:
+This project builds on two upstream projects:
 
-| Submodule | Commit | Licence |
-|---|---|---|
-| `upstream/HOI4-Perf-Accelerator` | `456142f` (tag v1.2.2) | MIT (the HOI4 layer) |
-| `upstream/algo_core` | `c71b0f9` | GPL-3.0 |
-| `upstream/sig_engine` | `01cf3bf` | GPL-3.0 |
-| `upstream/engine_core` | `83490fd` | GPL-3.0 |
-| `upstream/clausewitz_kit` | `23a48fd` | GPL-3.0 |
+- [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator) by nsYW, the Windows plugin, and its four SDKs by the same author.
+- The macOS shim, a fork of HOI4-Perf-Accelerator.
 
-The upstream plugin links the GPL-3.0 SDKs statically, so the built plugin is GPL-3.0 as a whole. This project is published under GPL-3.0 for the same reason, which lets it adopt that code directly. The tools that use it load it as a separate component.
+The author of HOI4-Perf-Accelerator and its SDKs has given permission for this project to use, copy and adapt that work. The Windows sources are referenced as Git submodules at pinned commits under `upstream/`:
+
+| Submodule | Commit |
+|---|---|
+| `upstream/HOI4-Perf-Accelerator` | `456142f` (tag v1.2.2) |
+| `upstream/algo_core` | `c71b0f9` |
+| `upstream/sig_engine` | `01cf3bf` |
+| `upstream/engine_core` | `83490fd` |
+| `upstream/clausewitz_kit` | `23a48fd` |
+
+The upstream SDK repositories carry GPL-3.0 text in their own LICENSE files. They are used here under their author's permission (see [NOTICE](NOTICE)).
 
 Fetch the sources with `git submodule update --init`. The SDKs are submodules of the upstream repository as well, so `upstream/HOI4-Perf-Accelerator` needs no recursive update.
 
@@ -52,7 +60,7 @@ The upstream plugin is a Windows x64 DLL. It is loaded through a `version.dll` p
 
 ### macOS
 
-An existing macOS approach has no licence, so it gives ideas only. It targets game 1.17 and matches 4 of its 21 places on 1.20.3. macOS work therefore starts from the Live Tools in-game module rather than from that code.
+The macOS shim is a fork of the Windows project, so its code may be adopted as well. It targets game 1.17 and matches 4 of its 21 places on 1.20.3, so its signatures need updating before it helps. macOS work starts from the Live Tools in-game module and adopts the shim's code where it fits.
 
 ## Documents
 
@@ -63,4 +71,4 @@ An existing macOS approach has no licence, so it gives ideas only. It targets ga
 
 ## Licence
 
-GPL-3.0. See [LICENSE](LICENSE). The upstream HOI4 layer is MIT and keeps its notice in its own repository.
+MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

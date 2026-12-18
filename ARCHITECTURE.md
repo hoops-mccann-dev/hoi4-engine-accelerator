@@ -5,10 +5,18 @@
 1. **Engine modules.** Each optimization is a module with its own switch. On Windows the modules are the upstream plugin's subsystems, each with its own ini switch, which fail closed when their hook sites are not found. Later modules for Linux and macOS follow the same rule.
 2. **Build table.** One list of verified pairs: a game build key (the PE timestamp and image size of `hoi4.exe`, or the platform's equivalent) and the SHA-256 of the accelerator binary. A pair enters the list only when criteria C0, C1, C2 and C4 pass on it ([criteria](docs/CORRECTNESS-CRITERIA.md)). An unlisted pair runs the plain game.
 3. **Engine knowledge.** Function fingerprints, with jump and call targets masked, plus struct offsets per game build. They are shared with HOI4 Live Tools, so a new game build is mapped once for both.
-4. **Profiles.** The safe profile turns off every module that can change game state and is the default for agents. The fast profile is for throwaway runs ([profiles](docs/PROFILES.md)).
+4. **Module classes and modes.** Every module declares one class:
+   - `timing`: it changes only timing, input and output, or drawing, never game state.
+   - `order-preserving`: it changes how game state is computed, and is shown to give the same results in the same order, so synchronization holds.
+   - `can-change-results`: it can change game state or the random number stream.
+
+   A mode is a set of classes. Singleplayer mode allows all three for maximum speed. Multiplayer-compatible mode allows `timing` and `order-preserving` only. A module enters `order-preserving` only on evidence (criteria C0 and C1 on its own), and until then it counts as `can-change-results`. If no module reaches `order-preserving`, multiplayer-compatible mode is `timing` alone, or is dropped with its evidence. Singleplayer mode never loses speed for its sake. The same sets give the tools' profiles: a fair campaign allows `timing` only, and the safe testing profile allows `timing` and `order-preserving` ([profiles](docs/PROFILES.md)).
+5. **Profiler.** The Windows plugin's own stopwatch and the per-read timings of the Live Tools in-game module on macOS measure where a game day spends its time. New modules are chosen by measured share of a game day, not by guess.
+6. **Reverse-engineering notes.** Decompiled functions, signatures and struct layouts found by our own work on the HOI4 executable and the Clausewitz engine, kept per game build beside the upstream projects' findings and the Live Tools offset maps.
 
 ## How the tools use it
 
+- **Optional everywhere.** Every tool works fully without the accelerator. No HOI4 Live Tools function depends on it. A missing, unverified or failing accelerator means the plain game, never a lost feature.
 - **HOI4 Live Tools** owns the setting `acceleration` = `off`, `testing` or `all`, default `testing`. `all` is refused in a fair campaign. A fair campaign also refuses to start while accelerator files are present in the game folder, so a crashed session cannot leave a later fair campaign accelerated.
 - **Placement is per session.** The accelerator package lives in a folder the tools manage. For one session its files are copied into the game folder with a hash-checked backup, and removed after the game exits. The plugin's own logs are kept as session evidence.
 - **Every record says whether a run was accelerated.** A comparison of an accelerated run with a plain one is refused unless the pair is verified.
@@ -25,4 +33,4 @@
 
 ## Licence boundary
 
-The project is GPL-3.0 because it builds on GPL-3.0 SDKs. HOI4 Live Tools, the kit and Setup keep their own licences: they install and start the accelerator as a separate program and do not link it.
+The project is MIT. Code from HOI4-Perf-Accelerator and its SDKs is copied and adapted under their author's permission, and the macOS shim is a fork of that project ([NOTICE](NOTICE)). HOI4 Live Tools, the kit and Setup install and start the accelerator as a separate program and do not link it, so it stays optional.

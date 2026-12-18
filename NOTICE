@@ -1,0 +1,10 @@
+HOI4 Engine Accelerator is published under the MIT licence (see LICENSE).
+
+It builds on HOI4-Perf-Accelerator by nsYW, the sole author of that
+project and of its SDKs algo_core, sig_engine, engine_core and
+clausewitz_kit, all referenced under upstream/. It also builds on the
+macOS shim, a fork of HOI4-Perf-Accelerator.
+
+The upstream SDK repositories carry GPL-3.0 text in their own LICENSE
+files. Their author has given permission for this project to use, copy
+and adapt their work, and it is used here under that permission.
