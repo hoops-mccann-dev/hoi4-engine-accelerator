@@ -1,5 +1,7 @@
 # HOI4 Engine Accelerator
 
+Website: [hoi4factory.app](https://hoi4factory.app) · Docs: [docs.hoi4factory.app](https://docs.hoi4factory.app)
+
 HOI4 Engine Accelerator makes Hearts of Iron IV simulate faster for testing: autonomous play, mod testing, balancing, regression tests and long campaign simulation. It aims at one solution for Windows, macOS and Linux, used by HOI4 Live Tools, the HOI4 Agentic kit and HOI4 Agentic Setup as a separate component.
 
 Status: established on 2026-12-18. There is no code of our own yet. The repository pins the upstream Windows sources it builds on and documents what they change, the two profiles we use and the correctness criteria.
