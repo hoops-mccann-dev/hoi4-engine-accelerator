@@ -53,3 +53,22 @@ The project is built in Rust. Our own code is Rust. HOI4 Live Tools' native modu
 ## Licence boundary
 
 The project is MIT. Code from HOI4-Perf-Accelerator, its SDKs and the macOS shim, a fork of that project, is copied and adapted where that is the shortest way ([NOTICE](NOTICE)). HOI4 Live Tools, the kit and Setup install and start the accelerator as a separate program and do not link it, so it stays optional.
+
+## Upstream
+
+This project builds on two upstream projects:
+
+- [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator), the Windows plugin, and its four SDKs: [algo_core](https://github.com/nsYW/algo_core), [sig_engine](https://github.com/nsYW/sig_engine), [engine_core](https://github.com/nsYW/engine_core) and [clausewitz_kit](https://github.com/nsYW/clausewitz_kit).
+- The macOS shim, a fork of HOI4-Perf-Accelerator.
+
+The Windows sources are referenced as Git submodules at pinned commits under `upstream/`:
+
+| Submodule | Commit |
+|---|---|
+| `upstream/HOI4-Perf-Accelerator` | `456142f` (tag v1.2.2) |
+| `upstream/algo_core` | `c71b0f9` |
+| `upstream/sig_engine` | `01cf3bf` |
+| `upstream/engine_core` | `83490fd` |
+| `upstream/clausewitz_kit` | `23a48fd` |
+
+Fetch the sources with `git submodule update --init`. The SDKs are submodules of the upstream repository as well, so `upstream/HOI4-Perf-Accelerator` needs no recursive update.

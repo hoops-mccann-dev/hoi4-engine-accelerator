@@ -36,32 +36,38 @@ This is what the project is built to do.
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>Faster test runs</h3>
+    <td>
+      <b>Faster test runs</b><br>
       Autonomous play, mod testing, balancing, regression tests and long campaign simulation, where waiting for game days is the slow part.
     </td>
-    <td width="50%" valign="top">
-      <h3>One project, three systems</h3>
+  </tr>
+  <tr>
+    <td>
+      <b>One project, three systems</b><br>
       Windows, macOS and Linux, used by HOI4 Live Tools, the Agentic HOI4 Modding kit and HOI4 Agentic Setup as a separate, optional component.
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3>Correct before fast</h3>
+    <td>
+      <b>Correct before fast</b><br>
       Campaigns and published results stay unaccelerated until equal saves are shown for that game build. <a href="docs/CORRECTNESS-CRITERIA.md">Criteria</a>.
     </td>
-    <td width="50%" valign="top">
-      <h3>A switch for every part</h3>
+  </tr>
+  <tr>
+    <td>
+      <b>A switch for every part</b><br>
       Each optimization is a module of its own, so a changed result can be traced to one module and that module turned off.
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3>Per game build</h3>
+    <td>
+      <b>Per game build</b><br>
       A game build that is not verified runs the plain game, and the reason is recorded.
     </td>
-    <td width="50%" valign="top">
-      <h3>Built on existing work</h3>
+  </tr>
+  <tr>
+    <td>
+      <b>Built on existing work</b><br>
       The Windows side starts from <a href="https://github.com/nsYW/HOI4-Perf-Accelerator">HOI4-Perf-Accelerator</a> and its SDKs, the macOS side from a fork of it.
     </td>
   </tr>
@@ -69,22 +75,7 @@ This is what the project is built to do.
 
 ## Upstream
 
-This project builds on two upstream projects:
-
-- [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator), the Windows plugin, and its four SDKs: [algo_core](https://github.com/nsYW/algo_core), [sig_engine](https://github.com/nsYW/sig_engine), [engine_core](https://github.com/nsYW/engine_core) and [clausewitz_kit](https://github.com/nsYW/clausewitz_kit).
-- The macOS shim, a fork of HOI4-Perf-Accelerator.
-
-The Windows sources are referenced as Git submodules at pinned commits under `upstream/`:
-
-| Submodule | Commit |
-|---|---|
-| `upstream/HOI4-Perf-Accelerator` | `456142f` (tag v1.2.2) |
-| `upstream/algo_core` | `c71b0f9` |
-| `upstream/sig_engine` | `01cf3bf` |
-| `upstream/engine_core` | `83490fd` |
-| `upstream/clausewitz_kit` | `23a48fd` |
-
-Fetch the sources with `git submodule update --init`. The SDKs are submodules of the upstream repository as well, so `upstream/HOI4-Perf-Accelerator` needs no recursive update.
+The project builds on [HOI4-Perf-Accelerator](https://github.com/nsYW/HOI4-Perf-Accelerator), the Windows plugin, and on the macOS shim forked from it. [Pinned sources](ARCHITECTURE.md#upstream) lists the SDKs and commits.
 
 ## Game licence
 
@@ -106,32 +97,38 @@ Downloads and docs for all HOI4 Factory tools are on [hoi4factory.app](https://h
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/hoopsmc/HOI4-Mod-Setup">HOI4 Agentic Setup</a></h3>
+    <td>
+      <b><a href="https://github.com/hoopsmc/HOI4-Mod-Setup">HOI4 Agentic Setup</a></b><br>
       The desktop app that prepares your mod for a coding agent and installs the tools.
     </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/hoopsmc/Agentic-HOI4-Modding">Agentic HOI4 Modding</a></h3>
+  </tr>
+  <tr>
+    <td>
+      <b><a href="https://github.com/hoopsmc/Agentic-HOI4-Modding">Agentic HOI4 Modding</a></b><br>
       Skills, specialist agents and an offline wiki for building mods with a coding agent.
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/hoopsmc/hoi4-agent-tools">HOI4 Agent Tools</a></h3>
+    <td>
+      <b><a href="https://github.com/hoopsmc/hoi4-agent-tools">HOI4 Agent Tools</a></b><br>
       Builds and previews focus trees, events, interfaces and maps, and checks script.
     </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/hoopsmc/HOI4-Live-Tools">HOI4 Live Tools</a></h3>
+  </tr>
+  <tr>
+    <td>
+      <b><a href="https://github.com/hoopsmc/HOI4-Live-Tools">HOI4 Live Tools</a></b><br>
       Lets your agent test the mod in the running game.
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/hoopsmc/hoi4-script-extender">HOI4 Script Extender</a></h3>
+    <td>
+      <b><a href="https://github.com/hoopsmc/hoi4-script-extender">HOI4 Script Extender</a></b><br>
       New things for mod script: react to battles, close borders and change the ground.
     </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/hoopsmc/hoi4-blender-tools">HOI4 Blender Tools</a></h3>
+  </tr>
+  <tr>
+    <td>
+      <b><a href="https://github.com/hoopsmc/hoi4-blender-tools">HOI4 Blender Tools</a></b><br>
       Open, edit, check and export the game's models and animations in Blender.
     </td>
   </tr>
