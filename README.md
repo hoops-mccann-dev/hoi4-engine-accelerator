@@ -39,42 +39,42 @@
 <table>
   <tr>
     <td>
-      <a href="docs/images/card-loop.webp"><img src="docs/images/card-loop.webp" width="320" align="left" alt="A round of testing a mod: change the mod, play months, read the result"></a>
+      <a href="docs/images/card-loop.webp"><img src="docs/images/card-loop.webp" width="312" align="left" alt="A round of testing a mod: change the mod, play months, read the result"></a>
       <b>Faster test runs</b><br>
       Autonomous play, mod testing, balancing, regression tests and long campaign simulation, where waiting for game days is the slow part.
     </td>
   </tr>
   <tr>
     <td>
-      <a href="docs/images/card-systems.webp"><img src="docs/images/card-systems.webp" width="320" align="left" alt="Windows, macOS and Linux above the accelerator, with Live Tools, the kit and Setup below"></a>
+      <a href="docs/images/card-systems.webp"><img src="docs/images/card-systems.webp" width="312" align="left" alt="Windows, macOS and Linux above the accelerator, with Live Tools, the kit and Setup below"></a>
       <b>One project, three systems</b><br>
       Windows, macOS and Linux, used by HOI4 Live Tools, the Agentic HOI4 Modding kit and HOI4 Agentic Setup as a separate, optional component.
     </td>
   </tr>
   <tr>
     <td>
-      <a href="docs/images/card-correct.webp"><img src="docs/images/card-correct.webp" width="320" align="left" alt="The saves of a plain and an accelerated run are compared"></a>
+      <a href="docs/images/card-correct.webp"><img src="docs/images/card-correct.webp" width="312" align="left" alt="The saves of a plain and an accelerated run are compared"></a>
       <b>Correct before fast</b><br>
       Campaigns and published results stay unaccelerated until equal saves are shown for that game build. <a href="docs/CORRECTNESS-CRITERIA.md">Criteria</a>.
     </td>
   </tr>
   <tr>
     <td>
-      <a href="docs/images/card-switches.webp"><img src="docs/images/card-switches.webp" width="320" align="left" alt="Six switches and their positions in the safe and the fast profile"></a>
+      <a href="docs/images/card-switches.webp"><img src="docs/images/card-switches.webp" width="312" align="left" alt="Six switches and their positions in the safe and the fast profile"></a>
       <b>A switch for every part</b><br>
       Each optimization is a module of its own, so a changed result can be traced to one module and that module turned off. The picture shows six switches of the two <a href="docs/PROFILES.md">profiles</a>.
     </td>
   </tr>
   <tr>
     <td>
-      <a href="docs/images/card-build.webp"><img src="docs/images/card-build.webp" width="320" align="left" alt="A verified game build runs the modules, any other build runs the plain game"></a>
+      <a href="docs/images/card-build.webp"><img src="docs/images/card-build.webp" width="312" align="left" alt="A verified game build runs the modules, any other build runs the plain game"></a>
       <b>Per game build</b><br>
       A game build that is not verified runs the plain game, and the reason is recorded.
     </td>
   </tr>
   <tr>
     <td>
-      <a href="docs/images/card-upstream.webp"><img src="docs/images/card-upstream.webp" width="320" align="left" alt="HOI4-Perf-Accelerator with its four SDKs and the macOS shim lead into the accelerator"></a>
+      <a href="docs/images/card-upstream.webp"><img src="docs/images/card-upstream.webp" width="312" align="left" alt="HOI4-Perf-Accelerator with its four SDKs and the macOS shim lead into the accelerator"></a>
       <b>Built on existing work</b><br>
       The Windows side starts from <a href="https://github.com/nsYW/HOI4-Perf-Accelerator">HOI4-Perf-Accelerator</a> and its SDKs, the macOS side from a fork of it. <a href="ARCHITECTURE.md#upstream">Pinned sources</a>.
     </td>
