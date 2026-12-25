@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible HOI4 Engine Accelerator problem
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Do not include keys, private mod files or unredacted logs. See SECURITY.md for security problems.
+  - type: input
+    id: version
+    attributes:
+      label: Commit and game version
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: What you ran and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
